@@ -1,43 +1,43 @@
-# Kindle Chromium locale per KOReader
+# KOweb for KOReader
 
-**Prototipo 0.1.0 — non ancora provato su un Kindle reale.**
+**Prototype 0.1.0 — not yet tested on an actual Kindle.**
 
-Questo plugin di KOReader prova ad aprire un indirizzo web usando il binario Chromium già incluso in alcuni firmware Kindle:
+This KOReader plugin attempts to open a web address using the Chromium binary already included in some Kindle firmware:
 
 ```text
 /usr/bin/chromium/bin/kindle_browser
 ```
 
-Il browser e il rendering restano sul Kindle: non c'è un server remoto, una schermata trasmessa da un altro computer o un motore browser aggiunto al pacchetto. Il plugin passa l'indirizzo al browser locale, rilascia temporaneamente i dispositivi di input già aperti da KOReader e tenta di riprenderli quando il processo termina.
+The browser and rendering remain on the Kindle: there is no remote server, streamed screen from another computer, or browser engine added to the package. The plugin passes the address to the local browser, temporarily releases the input devices already opened by KOReader, and attempts to reclaim them when the process exits.
 
-## Installazione di prova
+## Trial installation
 
-1. Verifica che KOReader sia installato e che sul Kindle esista `/usr/bin/chromium/bin/kindle_browser`.
-2. Estrai `kindlechromium.koplugin` dallo ZIP e copia l'intera cartella in `koreader/plugins/`.
-3. Riavvia KOReader. Nel menu principale cerca **Kindle Chromium locale → Apri un sito…**.
-4. Inserisci un URL `http://` o `https://`; se ometti il protocollo, il plugin aggiunge `https://`.
+1. Verify that KOReader is installed and that `/usr/bin/chromium/bin/kindle_browser` exists on the Kindle.
+2. Extract `kindlechromium.koplugin` from the ZIP and copy the entire folder to `koreader/plugins/`.
+3. Restart KOReader. In the main menu, look for **KOweb → Open a website…**.
+4. Enter an `http://` or `https://` URL; if you omit the protocol, the plugin adds `https://`.
 
-Per rimuoverlo, elimina `kindlechromium.koplugin` e riavvia KOReader.
+To remove it, delete `kindlechromium.koplugin` and restart KOReader.
 
-## Compatibilità: da verificare sul tuo Kindle
+## Compatibility: verify on your Kindle
 
-Il firmware indicato, 5.20.3, non identifica da solo il modello: Amazon elenca quel firmware sia per Paperwhite 2024 (12ª generazione) sia per Paperwhite 2026. Le fonti della comunità riportano Chromium locale su firmware Kindle 5.16.4 e successivi, ma il percorso e il funzionamento non sono stati verificati qui sul dispositivo specifico. La tabella di jailbreak corrente non elenca il modello 2026 PW7/PW7SE come supportato da Véra; è quindi importante controllare la riga modello/seriale in **Impostazioni → Informazioni dispositivo** prima di provare un pacchetto.
+The indicated firmware, 5.20.3, does not by itself identify the model: Amazon lists that firmware for both the Paperwhite 2024 (12th generation) and the Paperwhite 2026. Community sources report local Chromium on Kindle firmware 5.16.4 and later, but the path and operation have not been verified here on the specific device. The current jailbreak table does not list the 2026 PW7/PW7SE model as supported by Véra; therefore, it is important to check the model/serial line under **Settings → Device Info** before trying a package.
 
-Il launcher pubblico usato come riferimento è stato testato dal suo autore su Kindle 10ª generazione con firmware 5.18.1. Per usare lo schermo intero quel launcher arresta l'interfaccia Kindle e la ripristina all'uscita. Questo prototipo **non arresta né riavvia l'interfaccia Kindle**, perché il comportamento durante KOReader e il rientro a KOReader non sono documentati per 5.20.3. La finestra potrebbe non occupare correttamente lo schermo, l'uscita potrebbe non restituire il controllo a KOReader o l'avvio potrebbe non riuscire. Provalo solo se sai riavviare il dispositivo e recuperare KOReader.
+The public launcher used as a reference was tested by its author on a 10th-generation Kindle running firmware 5.18.1. To use the full screen, that launcher stops the Kindle interface and restores it on exit. This prototype **does not stop or restart the Kindle interface**, because the behavior during KOReader and the return to KOReader are not documented for 5.20.3. The window might not occupy the screen correctly, exiting might not return control to KOReader, or startup might fail. Try it only if you know how to restart the device and recover KOReader.
 
-## Limiti del browser
+## Browser limitations
 
-Questo è il Chromium fornito da Amazon, non l'ultima versione di Chrome/Chromium né un browser autonomo incluso nel plugin. Può aprire URL arbitrari via HTTP/HTTPS, ma non è possibile promettere che tutti i siti o tutte le funzioni funzionino: siti moderni possono richiedere API, codec, certificati o risorse più recenti, e CAPTCHA, DRM, video, finestre popup o autenticazioni complesse possono essere incompatibili.
+This is the Chromium supplied by Amazon, not the latest version of Chrome/Chromium and not a standalone browser included in the plugin. It can open arbitrary URLs over HTTP/HTTPS, but it is not possible to promise that every site or every feature will work: modern sites may require newer APIs, codecs, certificates, or resources, and CAPTCHAs, DRM, video, pop-up windows, or complex authentication may be incompatible.
 
-Il launcher usa opzioni compatibili con gli esempi pubblici per Kindle, incluse `--no-sandbox` e `--single-process`; `--no-sandbox` riduce l'isolamento di sicurezza del browser. Evita siti non attendibili e non inserire dati sensibili finché il comportamento non è stato verificato.
+The launcher uses options compatible with public Kindle examples, including `--no-sandbox` and `--single-process`; `--no-sandbox` reduces the browser's security isolation. Avoid untrusted sites and do not enter sensitive data until the behavior has been verified.
 
-## Fonti tecniche
+## Technical sources
 
-- [Launcher pubblico Kindle Shortcut Browser](https://github.com/mitchellurgero/kindle-shortcut-browser), con avvio del binario locale `kindle_browser` e test dichiarato su Kindle 10ª generazione / firmware 5.18.1.
-- [KWebBrew](https://github.com/KindleModding/KWebBrew), che descrive il passaggio al browser Chromium da firmware 5.16.4.
-- [Tabella modelli KindleModding](https://kindlemodding.org/kindle-hacking/models-table.html) e [pagina Véra](https://kindlemodding.org/jailbreaking/Vera/), per la compatibilità modello/jailbreak.
-- [Lista ufficiale firmware Kindle di Amazon](https://www.amazon.com/gp/help/customer/display.html?nodeId=GKMQC26VQQMM8XSW).
+- [Public Kindle Shortcut Browser launcher](https://github.com/mitchellurgero/kindle-shortcut-browser), with startup of the local `kindle_browser` binary and a stated test on a 10th-generation Kindle / firmware 5.18.1.
+- [KWebBrew](https://github.com/KindleModding/KWebBrew), which describes switching to the Chromium browser from firmware 5.16.4.
+- [KindleModding model table](https://kindlemodding.org/kindle-hacking/models-table.html) and [Véra page](https://kindlemodding.org/jailbreaking/Vera/), for model/jailbreak compatibility.
+- [Amazon's official Kindle firmware list](https://www.amazon.com/gp/help/customer/display.html?nodeId=GKMQC26VQQMM8XSW).
 
-## Verifiche fatte qui
+## Checks performed here
 
-I test locali verificano la sintassi shell, che il launcher passi URL con spazi/virgolette come un singolo argomento e che rifiuti input non HTTP(S). Non eseguono Chromium, non installano il plugin e non verificano l'uscita/rientro su Kindle. Perciò il pacchetto è un prototipo da provare sul dispositivo, non una release verificata.
+Local tests verify shell syntax, that the launcher passes URLs containing spaces/quotation marks as a single argument, and that it rejects non-HTTP(S) input. They do not run Chromium, install the plugin, or verify exiting/returning on a Kindle. Therefore, this package is a prototype to try on the device, not a verified release.
