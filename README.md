@@ -8,9 +8,9 @@ KOweb launches an independent Chromium 156 ARMHF browser locally from KOReader o
 
 ## Install
 
-1. Download `KOweb.koplugin-0.1.0.zip` from [Releases](https://github.com/fbxyz13/KOweb/releases).
+1. Download `KOweb.koplugin-0.1.1.zip` from [Releases](https://github.com/fbxyz13/KOweb/releases).
 2. Extract the ZIP. Copy the entire `KOweb.koplugin` folder, including its `runtime`, `bin`, and `licenses` folders, into the KOReader `plugins` folder on the Kindle.
-3. Restart KOReader and select **KOweb → Open a website…**. Enter an address and select **Open**.
+3. Restart KOReader and select **Tools → Web Browser → Open a website…**. Enter an address and select **Open**.
 
 The browser keeps its profile in `KOweb.koplugin/profile`. To remove KOweb, remove the `KOweb.koplugin` folder.
 
