@@ -75,7 +75,7 @@ end
 
 function KOweb:addToMainMenu(menu_items)
     menu_items.koweb = {
-        text = "KOweb",
+        text = "Web Browser",
         sorting_hint = "tools",
         sub_item_table = {
             { text = "Open a website…", callback = function() self:showAddressDialog() end },
