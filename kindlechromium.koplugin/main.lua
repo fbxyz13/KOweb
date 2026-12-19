@@ -17,10 +17,10 @@ end
 local function normalizeURL(value)
     value = tostring(value or ""):match("^%s*(.-)%s*$")
     if value == "" then
-        return nil, "Inserisci un indirizzo web."
+        return nil, "Enter a web address."
     end
     if value:find("[%c]") then
-        return nil, "L'indirizzo contiene caratteri di controllo."
+        return nil, "The address contains control characters."
     end
     value = value:gsub(" ", "%%20")
 
@@ -38,14 +38,14 @@ local function normalizeURL(value)
         scheme = scheme:lower()
     end
     if scheme ~= "http" and scheme ~= "https" then
-        return nil, "Sono supportati solo indirizzi HTTP e HTTPS."
+        return nil, "Only HTTP and HTTPS addresses are supported."
     end
     local authority = value:match("^https?://([^/%?#]+)")
     if not authority or authority == "" then
-        return nil, "Indirizzo incompleto: inserisci un dominio, per esempio https://example.com."
+        return nil, "Incomplete address: enter a domain, for example https://example.com."
     end
     if #value > 4096 then
-        return nil, "L'indirizzo è troppo lungo."
+        return nil, "The address is too long."
     end
     return value
 end
@@ -107,22 +107,22 @@ end
 
 function KindleChromium:addToMainMenu(menu_items)
     menu_items.kindlechromium = {
-        text = "Kindle Chromium locale",
+        text = "KOweb",
         sorting_hint = "tools",
         sub_item_table = {
             {
-                text = "Apri un sito…",
-                help_text = "Apre il Chromium già presente sul Kindle; nessun rendering remoto.",
+                text = "Open a website…",
+                help_text = "Opens the Chromium browser already on the Kindle; no remote rendering.",
                 callback = function() self:showAddressDialog() end,
             },
             {
-                text = "Informazioni e compatibilità",
+                text = "About and compatibility",
                 callback = function()
                     UIManager:show(InfoMessage:new{
-                        text = "Questo plugin prova ad avviare il browser Chromium locale del firmware Kindle.\n\n"
-                            .. "Richiede " .. chromium_path .. " e KOReader. Il rientro a KOReader e la compatibilità "
-                            .. "con il modello/firmware specifico non sono verificati. Il launcher usa --no-sandbox, "
-                            .. "che riduce l'isolamento di sicurezza.",
+                        text = "This plugin attempts to launch the local Chromium browser from the Kindle firmware.\n\n"
+                            .. "Requires " .. chromium_path .. " and KOReader. Returning to KOReader and compatibility "
+                            .. "with the specific model and firmware have not been verified. The launcher uses --no-sandbox, "
+                            .. "which reduces security isolation.",
                     })
                 end,
             },
@@ -133,16 +133,16 @@ end
 function KindleChromium:showAddressDialog()
     local dialog
     dialog = InputDialog:new{
-        title = "Apri con Chromium locale",
+        title = "Open with local Chromium",
         input = "https://",
         input_hint = "https://example.com",
         buttons = {
             {
-                text = "Annulla",
+                text = "Cancel",
                 callback = function() UIManager:close(dialog) end,
             },
             {
-                text = "Apri",
+                text = "Open",
                 is_enter_default = true,
                 callback = function()
                     local raw = dialog:getInputText()
@@ -164,23 +164,23 @@ end
 function KindleChromium:openURL(url)
     if not chromiumExists() then
         UIManager:show(InfoMessage:new{
-            text = "Chromium locale non trovato.\n\n"
-                .. "Percorso richiesto: " .. chromium_path .. "\n"
-                .. "Il plugin non scarica né avvia un browser remoto.",
+            text = "Local Chromium not found.\n\n"
+                .. "Required path: " .. chromium_path .. "\n"
+                .. "The plugin does not download or launch a remote browser.",
         })
         return
     end
 
     local launcher = plugin_dir .. "/launch.sh"
     if lfs.attributes(launcher, "mode") ~= "file" then
-        UIManager:show(InfoMessage:new{ text = "File di avvio mancante:\n" .. launcher })
+        UIManager:show(InfoMessage:new{ text = "Launcher file missing:\n" .. launcher })
         return
     end
 
     fullRefresh()
     local input, paths = releaseInput()
     local command = "sh " .. shellQuote(launcher) .. " " .. shellQuote(url)
-    logger.info("KindleChromium: avvio browser locale", url)
+    logger.info("KindleChromium: launching local browser", url)
 
     local call_ok, status, kind, code = pcall(os.execute, command)
 
@@ -189,11 +189,11 @@ function KindleChromium:openURL(url)
 
     if not call_ok or not executeSucceeded(status, kind, code) then
         local detail = call_ok and (kind == "exit" and code or status) or status
-        logger.err("KindleChromium: avvio/uscita Chromium non riuscita", detail)
+        logger.err("KindleChromium: Chromium launch or exit failed", detail)
         UIManager:show(InfoMessage:new{
-            text = "Chromium non è terminato correttamente.\n\n"
-                .. "Esito: " .. tostring(detail)
-                .. "\nSe la schermata non è rientrata, prova il normale comando di uscita/riavvio del Kindle.",
+            text = "Chromium did not exit successfully.\n\n"
+                .. "Result: " .. tostring(detail)
+                .. "\nIf the screen has not returned, try the normal Kindle exit or restart command.",
         })
     end
 end

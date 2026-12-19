@@ -1,6 +1,6 @@
 local _ = require("gettext")
 return {
     name = "kindlechromium",
-    fullname = _("Kindle Chromium locale"),
-    description = _([[Avvia il Chromium incluso nel firmware Kindle con un URL HTTP o HTTPS. Nessun rendering remoto; compatibilità dispositivo non verificata.]]),
+    fullname = _("KOweb"),
+    description = _([[Launches the Chromium browser included in Kindle firmware with an HTTP or HTTPS URL. No remote rendering; device compatibility unverified.]]),
 }

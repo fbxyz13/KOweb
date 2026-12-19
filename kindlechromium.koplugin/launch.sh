@@ -6,16 +6,16 @@ BROWSER=${KINDLE_CHROMIUM_BIN:-/usr/bin/chromium/bin/kindle_browser}
 URL=${1-}
 
 if [ "$#" -ne 1 ] || [ -z "$URL" ]; then
-    echo "Uso: launch.sh URL" >&2
+    echo "Usage: launch.sh URL" >&2
     exit 2
 fi
 
 case "$URL" in
     http://*|https://*) ;;
-    *) echo "Sono supportati solo URL HTTP e HTTPS." >&2; exit 2 ;;
+    *) echo "Only HTTP and HTTPS URLs are supported." >&2; exit 2 ;;
 esac
 case "$URL" in
-    *[[:cntrl:]]*) echo "L'URL contiene caratteri di controllo." >&2; exit 2 ;;
+    *[[:cntrl:]]*) echo "The URL contains control characters." >&2; exit 2 ;;
 esac
 
 authority=${URL#*://}
@@ -23,12 +23,12 @@ authority=${authority%%/*}
 authority=${authority%%\?*}
 authority=${authority%%\#*}
 if [ -z "$authority" ]; then
-    echo "L'URL non contiene un host." >&2
+    echo "The URL does not contain a host." >&2
     exit 2
 fi
 
 if [ ! -x "$BROWSER" ]; then
-    echo "Chromium locale non trovato o non eseguibile: $BROWSER" >&2
+    echo "Local Chromium not found or not executable: $BROWSER" >&2
     exit 127
 fi
 
